@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level 3 - Photo Fix</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .story { margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1px solid #ccc; }
+    .story:last-child { border-bottom: none; margin-bottom: 0; }
+    .story h2 { font-size: 30px; line-height: 1.15; margin: 0 0 8px; }
+    .guide details { background: #fff; border-left: 4px solid #e0c200; padding: 6px 10px; margin-top: 8px; }
+    .guide summary { cursor: pointer; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== INSTRUCTIONS (you do not need to edit this part) ===== -->
+  <div class="guide">
+    <h2>Level 3: Photo Fix</h2>
+    <p>In this level you change images. Each story below uses an <b>exaggerated, AI-made photo</b> for something that was actually ordinary. Find a <b>real photo</b> of what happened and use it instead.</p>
+    <ol>
+      <li>Read each story and decide what a realistic photo would show.</li>
+      <li>Search <b>Google Images</b> for a real photo (try: <i>Golden Gate Bridge fog</i>, <i>sea lions Pier 39</i>, <i>SFO airport runway planes</i>).</li>
+      <li>Click the photo, then <b>right-click it &rarr; Open image in new tab</b>. Copy the <b>address bar</b> URL of that new tab.</li>
+      <li>Back on this page, right-click the exaggerated photo &rarr; <b>Inspect</b> and replace the image with yours.</li>
+      <li>The three photos use three different kinds of image code. If changing the <code>src</code> does not work, use the hints below.</li>
+      <li>Bonus: rewrite each headline so it matches your real photo.</li>
+    </ol>
+
+    <div class="tip"><b>Check your URL.</b> Paste it into a new tab. If you see only the picture, it works. If you see a Google page or a website, it is the wrong link. URLs that end in <code>.jpg</code> or <code>.png</code> are usually good. Some websites block their images from showing on other pages. If your image does not show, try a different result. Wikipedia images usually work.</div>
+
+    <details>
+      <summary>Hint: Photo 1</summary>
+      Find the <code>&lt;img&gt;</code> tag and change its <code>src</code> attribute (double-click the URL).
+    </details>
+    <details>
+      <summary>Hint: Photo 2 (I changed the src and nothing happened)</summary>
+      The <code>&lt;img&gt;</code> tag has other attributes besides <code>src</code>, and one of them is telling the browser which picture to show. Look at every attribute on the tag. Delete the one that is overriding <code>src</code>, then change <code>src</code> again.
+    </details>
+    <details>
+      <summary>Hint: Photo 3 (there are extra tags around the image)</summary>
+      The <code>&lt;img&gt;</code> is inside a <code>&lt;picture&gt;</code> tag. The <code>&lt;source&gt;</code> tags in there are used before the <code>&lt;img&gt;</code>. Right-click the <code>&lt;picture&gt;</code> tag and choose <b>Edit as HTML</b>. Delete everything inside it and type your own tag: <code>&lt;img src="your-url"&gt;</code>.
+    </details>
+
+    <p><a href="index.html">&larr; Back to all levels</a></p>
+  </div>
+
+  <!-- ===== THE NEWSPAPER (edit this part!) ===== -->
+  <div class="paper">
+    <div class="masthead">The Daily Pebble</div>
+    <div class="dateline">Breaking Bay Area News</div>
+
+    <div class="story">
+      <h2>Fog Swallows City</h2>
+      <div class="byline">By Staff Reporter &middot; Thursday, 6:45 AM</div>
+      <figure>
+        <img src="img/fog-1600.jpg" alt="A black wall of storm clouds over the Golden Gate Bridge">
+        <figcaption>A terrifying wall of cloud descends on the Golden Gate Bridge. Photo: Daily Pebble</figcaption>
+      </figure>
+      <p>A huge wall of darkness rolled across the Golden Gate on Thursday morning, leaving commuters terrified. Experts say nothing like it has ever been seen.</p>
+    </div>
+
+    <div class="story">
+      <h2>Sea Lion Invasion Overruns Pier 39</h2>
+      <div class="byline">By Staff Reporter &middot; Friday, 1:10 PM</div>
+      <figure>
+        <img src="img/sealions-400.jpg"
+             srcset="img/sealions-400.jpg 400w, img/sealions-800.jpg 800w, img/sealions-1600.jpg 1600w"
+             sizes="(max-width: 800px) 100vw, 700px"
+             alt="Hundreds of giant sea lions flooding a street at Pier 39">
+        <figcaption>Hundreds of enormous sea lions swarm the streets of Pier 39. Photo: Daily Pebble</figcaption>
+      </figure>
+      <p>Tourists fled in panic Friday as enormous sea lions flooded the waterfront. Officials say there is no end in sight.</p>
+    </div>
+
+    <div class="story">
+      <h2>King Tides Flood SFO, Strand Dozens of Planes</h2>
+      <div class="byline">By Staff Reporter &middot; Saturday, 8:30 AM</div>
+      <figure>
+        <picture>
+          <source media="(min-width: 900px)" srcset="img/sfo-flood-1600.jpg">
+          <source media="(min-width: 500px)" srcset="img/sfo-flood-800.jpg">
+          <source media="(max-width: 499px)" srcset="img/sfo-flood-400.jpg">
+          <img src="img/sfo-flood-800.jpg" alt="Passenger jets stranded on a flooded runway at SFO">
+        </picture>
+        <figcaption>Passenger jets sit stranded on a completely submerged runway at SFO. Photo: Daily Pebble</figcaption>
+      </figure>
+      <p>King tides turned San Francisco International Airport into a lake on Saturday, with a dozen planes trapped in rising water.</p>
+    </div>
+  </div>
+
+</body>
+</html>

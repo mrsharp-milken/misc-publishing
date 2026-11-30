@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hack the News - Practice</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .wrap { max-width: 900px; margin: 24px auto; padding: 0 16px; font-family: system-ui, sans-serif; }
+    h1 { font-family: Georgia, serif; }
+    .gallery { display: flex; gap: 16px; flex-wrap: wrap; }
+    .gallery a { flex: 1 1 240px; background: #fff; text-decoration: none; color: #222; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+    .gallery img { width: 100%; height: 200px; object-fit: cover; display: block; }
+    .gallery span { display: block; padding: 10px 12px; font-weight: 600; }
+    .levels li { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Hack the News: Practice Pages</h1>
+    <p>Practice on these simple pages before you edit a real news site. Right-click and choose <b>Inspect</b> to edit a page.</p>
+
+    <h2>Level 1: Caption Contest</h2>
+    <p>Pick a photo, then rewrite the headline and caption to make it funnier.</p>
+    <div class="gallery">
+      <a href="level-1-eggs.html"><img src="img/eggs.jpg" alt="Eggs on a bed"><span>The Egg Collection</span></a>
+      <a href="level-1-teletubby.html"><img src="img/teletubby.jpg" alt="Purple costume in a computer lab"><span>The Library Student</span></a>
+      <a href="level-1-squirrel.html"><img src="img/squirrel.jpg" alt="Squirrel and toy cars"><span>The Parking Lot Visitor</span></a>
+    </div>
+
+    <h2>More levels</h2>
+    <ul class="levels">
+      <li><a href="level-2.html">Level 2: Early Bird vs. Night Owl</a>: change the CSS</li>
+      <li><a href="level-3.html">Level 3: Photo Fix</a>: swap exaggerated photos for real ones</li>
+      <li><a href="level-4.html">Level 4: This Day in History</a>: fix the facts on a cluttered page</li>
+    </ul>
+  </div>
+</body>
+</html>

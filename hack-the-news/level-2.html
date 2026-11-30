@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level 2 - Early Bird vs. Night Owl</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* The page's own CSS. Find these rules in the Styles panel when you Inspect. */
+    .sides { display: flex; gap: 20px; justify-content: center; align-items: flex-start; }
+    .side { flex: 0 0 240px; padding: 12px; border: 1px solid #ccc; }
+
+    .bird { background-color: #f4f4f4; color: #333; font-family: Georgia, serif; }
+    .bird h2 { font-size: 18px; }
+    .bird p { font-size: 13px; }
+
+    .owl { background-color: #f4f4f4; color: #333; font-family: Georgia, serif; }
+    .owl h2 { font-size: 18px; }
+    .owl p { font-size: 13px; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== INSTRUCTIONS (you do not need to edit this part) ===== -->
+  <div class="guide">
+    <h2>Level 2: Early Bird vs. Night Owl</h2>
+    <p>In this level you change the CSS, which controls how a page looks. Pick a side. Make your side look <b>great and big</b>, and make the other side look <b>bad and small</b>.</p>
+    <ol>
+      <li>Right-click your side's headline and choose <b>Inspect</b>.</li>
+      <li>In the <b>Styles</b> panel (usually on the right), you will see CSS rules like <code>.bird h2 { font-size: 18px; }</code>. Click a value to edit it.</li>
+      <li><b>Font:</b> change <code>font-family</code> (try <code>Impact</code>, <code>Comic Sans MS</code>, <code>Courier New</code>).</li>
+      <li><b>Color:</b> change <code>color</code> and <code>background-color</code>. Click the small colored square to open the color picker.</li>
+      <li><b>Size:</b> change <code>font-size</code>. Click the number and press the <b>up / down arrow keys</b>.</li>
+    </ol>
+    <div class="tip">A rule like <code>.owl h2</code> changes every matching element at once. If you only want to change the one thing you selected, edit <code>element.style</code> at the top of the panel.</div>
+    <p><a href="index.html">&larr; Back to all levels</a></p>
+  </div>
+
+  <!-- ===== THE NEWSPAPER (edit this part!) ===== -->
+  <div class="paper">
+    <div class="masthead">The Daily Pebble</div>
+    <div class="dateline">Opinion</div>
+
+    <h1>Which Is Better: Early Bird or Night Owl?</h1>
+    <div class="byline">By Staff Reporter &middot; Monday, 8:00 AM</div>
+
+    <div class="sides">
+
+      <div class="side bird">
+        <h2>Team Early Bird</h2>
+        <p>Early birds wake up at sunrise, eat a calm breakfast, and finish their homework before most people have opened their eyes.</p>
+        <p>The quiet morning is the best time to think.</p>
+      </div>
+
+      <div class="side owl">
+        <h2>Team Night Owl</h2>
+        <p>Night owls do their best work when the world is quiet and dark. Ideas show up at 11 PM and the snacks taste better.</p>
+        <p>Why would anyone choose a 6 AM alarm?</p>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

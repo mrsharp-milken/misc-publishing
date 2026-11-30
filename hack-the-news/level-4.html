@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level 4 - This Day in History</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page { max-width: 1100px; margin: 24px auto; padding: 0 16px; font-family: Georgia, serif; }
+    .layout { display: flex; gap: 24px; align-items: flex-start; }
+    .main-col { flex: 1; min-width: 0; }
+    .sidebar { width: 260px; background: #fff; padding: 14px 16px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+    .sidebar h3 { margin: 0 0 8px; font-size: 18px; border-bottom: 2px solid #222; padding-bottom: 4px; }
+    .sidebar ul { margin: 0; padding-left: 18px; }
+    .sidebar li { margin-bottom: 8px; font-size: 15px; }
+
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card-wrap { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+    .card-link { display: block; color: inherit; text-decoration: none; }
+    .card-inner { padding: 0 0 14px; }
+    .img-wrap { position: relative; }
+    .img-wrap img { width: 100%; height: 190px; object-fit: cover; display: block; }
+    .tag-row { position: absolute; left: 8px; top: 8px; }
+    .tag { font-family: system-ui, sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase;
+           background: #b3261e; color: #fff; padding: 3px 7px; border-radius: 3px; }
+    .text { padding: 10px 14px 0; }
+    .text h2 { font-size: 21px; line-height: 1.2; margin: 0 0 6px; }
+    .meta { font-family: system-ui, sans-serif; font-size: 12px; color: #666; margin-bottom: 8px; }
+    .meta .sep { margin: 0 4px; }
+    .summary p { margin: 0; font-size: 15px; line-height: 1.5; }
+    .foot { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px 0;
+            font-family: system-ui, sans-serif; font-size: 12px; color: #666; }
+    .readmore { color: #0645ad; font-weight: 600; }
+    .readmore:hover { text-decoration: underline; }
+
+    @media (max-width: 800px) { .layout { flex-direction: column; } .sidebar { width: 100%; } .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <!-- ===== INSTRUCTIONS (you do not need to edit this part) ===== -->
+  <div class="guide">
+    <h2>Level 4: This Day in History</h2>
+    <p>In this level you fix mistakes. An intern wrote this page and got some facts wrong. <b>Each card has something wrong with it.</b> Use Inspect to find the mistake and fix it. You have already practiced every kind of edit here. The difference is that the code has more tags, so you will need to look around to find the right one.</p>
+    <ol>
+      <li><b>Card 1 (Titanic):</b> one word is wrong. Fix it.</li>
+      <li><b>Card 2 (Golden Gate Bridge):</b> the photo is wrong. Search for a real photo and use that instead.</li>
+      <li><b>Card 3 (Apollo 11):</b> a whole sentence is wrong. Rewrite it so it is true.</li>
+      <li><b>Card 4 (Declaration of Independence):</b> follow the link. Where does it go? Fix the link (hint: <code>href</code>).</li>
+      <li><b>Card 5 (Rosa Parks):</b> the headline is wrong, and it shows up in <i>more than one place</i>. Fix every copy.</li>
+      <li><b>Card 6 (Ada Lovelace):</b> a number and a sentence are wrong.</li>
+    </ol>
+    <div class="tip"><b>Stuck?</b> Use the pointer tool in Inspect (the arrow-in-a-box icon, or Ctrl/Cmd+Shift+C) and click the part of the page you want to change. The code panel shows you where it is. If you are not sure of a fact, look it up.</div>
+    <p><a href="index.html">&larr; Back to all levels</a></p>
+  </div>
+
+  <!-- ===== THE NEWSPAPER (edit this part!) ===== -->
+  <div class="page">
+    <div class="paper" style="max-width:none; margin:0 0 20px;">
+      <div class="masthead">This Day in History</div>
+      <div class="dateline">Six moments that changed the world</div>
+    </div>
+
+    <div class="layout">
+      <div class="main-col">
+        <div class="grid">
+
+          <!-- Card 1 -->
+          <div class="card-wrap">
+            <article class="card-link">
+              <div class="card-inner">
+                <figure class="img-wrap" style="margin:0">
+                  <img src="img/titanic.jpg" alt="The RMS Titanic leaving port">
+                  <div class="tag-row"><span class="tag">Disaster</span></div>
+                </figure>
+                <div class="text">
+                  <h2><span>Titanic Sinks on Maiden Voyage</span></h2>
+                  <div class="meta"><span>By History Desk</span><span class="sep">&middot;</span><span>April 15, 1912</span></div>
+                  <div class="summary">
+                    <p>In the early hours of April 15, 1912, the RMS Titanic sank in the North Atlantic after hitting a whale. More than 1,500 people lost their lives.</p>
+                  </div>
+                </div>
+                <div class="foot"><span>2.4K shares</span><a class="readmore" href="https://en.wikipedia.org/wiki/Titanic">Read the full story</a></div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="card-wrap">
+            <article class="card-link">
+              <div class="card-inner">
+                <figure class="img-wrap" style="margin:0">
+                  <img src="img/brooklyn-bridge.jpg" alt="The Golden Gate Bridge in San Francisco">
+                  <div class="tag-row"><span class="tag">Engineering</span></div>
+                </figure>
+                <div class="text">
+                  <h2><span>Golden Gate Bridge Opens to Traffic</span></h2>
+                  <div class="meta"><span>By History Desk</span><span class="sep">&middot;</span><span>May 27, 1937</span></div>
+                  <div class="summary">
+                    <p>After four years of construction, the Golden Gate Bridge opened in San Francisco. At the time it was the longest suspension bridge in the world.</p>
+                  </div>
+                </div>
+                <div class="foot"><span>1.8K shares</span><a class="readmore" href="https://en.wikipedia.org/wiki/Golden_Gate_Bridge">Read the full story</a></div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="card-wrap">
+            <article class="card-link">
+              <div class="card-inner">
+                <figure class="img-wrap" style="margin:0">
+                  <img src="img/apollo11.jpg" alt="An astronaut standing on the Moon">
+                  <div class="tag-row"><span class="tag">Space</span></div>
+                </figure>
+                <div class="text">
+                  <h2><span>Humans Walk on the Moon</span></h2>
+                  <div class="meta"><span>By History Desk</span><span class="sep">&middot;</span><span>July 20, 1969</span></div>
+                  <div class="summary">
+                    <p>Neil Armstrong and Buzz Aldrin became the first people to walk on the Moon during Apollo 11. The astronauts spent three weeks on the surface building a snowman. They returned safely to Earth a few days later.</p>
+                  </div>
+                </div>
+                <div class="foot"><span>5.1K shares</span><a class="readmore" href="https://en.wikipedia.org/wiki/Apollo_11">Read the full story</a></div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="card-wrap">
+            <article class="card-link">
+              <div class="card-inner">
+                <figure class="img-wrap" style="margin:0">
+                  <img src="img/declaration.jpg" alt="Painting of the Declaration of Independence being presented">
+                  <div class="tag-row"><span class="tag">Government</span></div>
+                </figure>
+                <div class="text">
+                  <h2><span>Declaration of Independence Signed</span></h2>
+                  <div class="meta"><span>By History Desk</span><span class="sep">&middot;</span><span>July 4, 1776</span></div>
+                  <div class="summary">
+                    <p>The Continental Congress adopted the Declaration of Independence, announcing that the thirteen American colonies were free from British rule.</p>
+                  </div>
+                </div>
+                <div class="foot"><span>3.3K shares</span><a class="readmore" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">Watch the livestream</a></div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="card-wrap">
+            <article class="card-link">
+              <div class="card-inner">
+                <figure class="img-wrap" style="margin:0">
+                  <img src="img/rosa-parks.jpg" alt="Rosa Parks in 1955">
+                  <div class="tag-row"><span class="tag">Civil Rights</span></div>
+                </figure>
+                <div class="text">
+                  <h2><span>Rosa Parks Refuses to Give Up Her Bus Seat in Paris</span></h2>
+                  <div class="meta"><span>By History Desk</span><span class="sep">&middot;</span><span>December 1, 1955</span></div>
+                  <div class="summary">
+                    <p>Rosa Parks was arrested after refusing to give up her seat on a city bus in Montgomery, Alabama. Her action helped spark the Montgomery bus boycott.</p>
+                  </div>
+                </div>
+                <div class="foot"><span>4.0K shares</span><a class="readmore" href="https://en.wikipedia.org/wiki/Rosa_Parks">Read the full story</a></div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="card-wrap">
+            <article class="card-link">
+              <div class="card-inner">
+                <figure class="img-wrap" style="margin:0">
+                  <img src="img/ada-lovelace.jpg" alt="Portrait of Ada Lovelace">
+                  <div class="tag-row"><span class="tag">Computing</span></div>
+                </figure>
+                <div class="text">
+                  <h2><span>Ada Lovelace Publishes the First Computer Program</span></h2>
+                  <div class="meta"><span>By History Desk</span><span class="sep">&middot;</span><span>1943</span></div>
+                  <div class="summary">
+                    <p>Ada Lovelace published notes that contain what is considered the first computer program. Her program was designed to run on a video game console.</p>
+                  </div>
+                </div>
+                <div class="foot"><span>1.2K shares</span><a class="readmore" href="https://en.wikipedia.org/wiki/Ada_Lovelace">Read the full story</a></div>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <h3>Trending</h3>
+        <ul>
+          <li><a href="#">Rosa Parks Refuses to Give Up Her Bus Seat in Paris</a></li>
+          <li><a href="#">Humans Walk on the Moon</a></li>
+          <li><a href="#">Titanic Sinks on Maiden Voyage</a></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+</body>
+</html>
