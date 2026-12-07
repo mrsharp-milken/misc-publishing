@@ -1,0 +1,16 @@
+body {
+  margin: 0;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* makes the container as tall as the screen */
+}
+
+img {
+  height: 250px;
+  width: 250px;
+}

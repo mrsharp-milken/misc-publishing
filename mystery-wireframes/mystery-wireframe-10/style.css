@@ -1,0 +1,9 @@
+.row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+img {
+  height: 250px;
+  width: 250px;
+}

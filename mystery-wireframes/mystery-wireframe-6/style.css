@@ -1,0 +1,11 @@
+.container {
+  display: flex;
+}
+
+.sidebar {
+  width: 25%;
+}
+
+.main {
+  width: 75%;
+}

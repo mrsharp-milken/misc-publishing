@@ -1,0 +1,19 @@
+h1 {
+  text-align: center;
+}
+
+.row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+img {
+  height: 200px;
+  width: 200px;
+}
+
+p {
+  width: 300px;
+}

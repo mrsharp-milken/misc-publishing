@@ -1,0 +1,15 @@
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+}
+
+img {
+  height: 300px;
+  width: 300px;
+}
