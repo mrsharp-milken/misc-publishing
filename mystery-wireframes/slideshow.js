@@ -1,21 +1,20 @@
 // Add a level by making a new folder and adding it here.
 const LEVELS = [
-  "img-text-no-flex",
+  "img-text-flex-default",
   "img-text-column-center",
+  "img-text-no-flex",
   "img-text-column-end",
+  "img-text-center-both-ways",
+  "img-text-top-bottom",
+  "img-beside-heading-text",
   "imgs-row-end",
   "imgs-row-center",
   "imgs-stack-center",
   "img-text-img-row-space-around",
-  "three-text-row-space-between",
-  "img-text-center-both-ways",
-  "img-text-top-bottom",
-  "img-beside-heading-text",
   "img-text-rows-gap",
-  "img-heading-text-alternating",
   "text-img-groups-space-between",
-  "sidebar-main-columns",
   "two-cards-row",
+  "img-heading-text-alternating",
   "two-cards-footer",
 ];
 

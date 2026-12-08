@@ -1,13 +1,13 @@
-body {
-  margin: 0;
-}
-
 .container {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   height: 100vh; /* makes the container as tall as the screen */
+}
+
+body {
+  margin: 0;
 }
 
 img {
