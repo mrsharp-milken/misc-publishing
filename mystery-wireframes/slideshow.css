@@ -54,15 +54,6 @@ body {
   flex-direction: column;
 }
 
-.title {
-  margin: 0;
-  padding: 14px 24px;
-  font-size: 28px;
-  font-weight: 600;
-}
-
-.title span { color: var(--muted); font-weight: 400; }
-
 /* Sublime-style 2 column editor */
 .editor {
   flex: 1;
@@ -178,12 +169,31 @@ iframe {
 }
 
 #bar {
+  position: relative;
   display: flex;
   justify-content: center;
   gap: 16px;
   padding: 12px;
   background: #111;
 }
+
+#bar-left {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+#level {
+  color: #fff;
+  line-height: 1;
+  font: 600 20px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+#level span { color: #90908a; font-weight: 400; }
 
 button {
   font: 600 20px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -199,11 +209,12 @@ button {
 button:hover:not(:disabled) { background: #8be6f7; }
 button:disabled { background: #3a3b36; color: #77786f; cursor: default; }
 
-/* tiny light/dark switch in the bottom-right corner */
+/* tiny light/dark switch, bottom-right, centered in the bar (the steps panel can cover it) */
 #theme {
-  position: fixed;
+  position: absolute;
   right: 14px;
-  bottom: 16px;
+  top: 50%;
+  transform: translateY(-50%);
   width: 36px;
   min-width: 0;
   height: 20px;
@@ -227,3 +238,40 @@ button:disabled { background: #3a3b36; color: #77786f; cursor: default; }
 #theme:hover:not(:disabled) { background: #4a4b45; }
 #theme[aria-checked="true"] { background: #66d9ef; }
 #theme[aria-checked="true"]::after { transform: translateX(16px); background: #111; }
+
+/* step-through CSS popover, bottom-right, sits on top of the bar */
+#steps {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 10;
+  min-width: 340px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--pane);
+  color: var(--text);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+
+#steps[hidden] { display: none; }
+
+.step-code {
+  margin: 0 0 10px;
+  font: 18px/1.5 Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+}
+
+.step-line.off { opacity: 0.3; text-decoration: line-through; }
+.step-line.last { background: rgba(102, 217, 239, 0.18); }
+
+.step-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font: 600 16px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+.step-foot button { min-width: 0; padding: 4px 14px; font-size: 16px; }

@@ -20,8 +20,8 @@ const LEVELS = [
   "img-text-rows-gap",
   "text-img-groups-space-between",
   "two-cards-row",
+  "two-cards-column",
   "img-heading-text-alternating",
-  "two-cards-footer",
 ];
 
 const stage = document.getElementById("stage");
@@ -29,6 +29,8 @@ const prevBtn = document.getElementById("prev");
 const nextBtn = document.getElementById("next");
 const toggleBtn = document.getElementById("toggle");
 const themeBtn = document.getElementById("theme");
+const levelEl = document.getElementById("level");
+const stepsEl = document.getElementById("steps");
 
 // ---------- light / dark theme (remembered between visits) ----------
 function applyTheme(light) {
@@ -139,6 +141,95 @@ async function load(url) {
   return stripInjected(await r.text());
 }
 
+// ---------- step through the key CSS rule on the solution page ----------
+// Nothing changes until the first click, so the solution looks normal at first.
+// Then the level's stylesheet is swapped for a copy where the focus rule only
+// has its first n declarations, and each click turns on one more.
+let steps = null;
+
+function parseRules(css) {
+  const rules = [];
+  const re = /\/\*[\s\S]*?\*\/|([^{}]*)\{([^{}]*)\}/g;
+  let m;
+  while ((m = re.exec(css))) {
+    if (!m[1]) continue;
+    const decls = [];
+    m[2].replace(/\/\*[\s\S]*?\*\/|([\w-]+)\s*:\s*([^;]*)/g, (all, prop, value) => {
+      if (prop) decls.push({ prop, value: value.trim() });
+      return all;
+    });
+    rules.push({ sel: m[1].trim(), decls });
+  }
+  return rules;
+}
+
+// the rule worth stepping through: first flex/grid rule, else the first rule
+function focusIndex(rules) {
+  const i = rules.findIndex(r => r.decls.some(d => d.prop === "display" && /flex|grid/.test(d.value)));
+  return i >= 0 ? i : (rules.length ? 0 : -1);
+}
+
+function hideSteps() {
+  steps = null;
+  stepsEl.hidden = true;
+}
+
+async function setupSteps(frame, folder, my) {
+  try {
+    const [css] = await Promise.all([
+      load(folder + "/style.css"),
+      new Promise(res => frame.addEventListener("load", res, { once: true })),
+    ]);
+    if (my !== token) return;
+    const rules = parseRules(css);
+    const focus = focusIndex(rules);
+    if (focus < 0 || !rules[focus].decls.length) return;
+    const N = rules[focus].decls.length;
+    steps = { frame, rules, focus, N, n: N };
+    renderSteps();
+  } catch (e) { /* no panel if the CSS can't be read */ }
+}
+
+function applyStep() {
+  const { frame, rules, focus, n } = steps;
+  const doc = frame.contentDocument;
+  doc.querySelectorAll('link[rel="stylesheet"]').forEach(l => { l.disabled = true; });
+  let style = doc.getElementById("step-style");
+  if (!style) {
+    style = doc.createElement("style");
+    style.id = "step-style";
+    doc.head.appendChild(style);
+  }
+  style.textContent = rules.map((r, i) =>
+    r.sel + " {" + (i === focus ? r.decls.slice(0, n) : r.decls)
+      .map(d => d.prop + ":" + d.value + ";").join("") + "}").join("\n");
+}
+
+function renderSteps() {
+  const { rules, focus, N, n } = steps;
+  const r = rules[focus];
+  const lines = r.decls.map((d, i) =>
+    '<div class="step-line ' + (i < n ? "on" : "off") + (i === n - 1 && n < N ? " last" : "") + '">  ' +
+    span("t-prop", d.prop) + ": " + highlightValue(d.value) + ";</div>").join("");
+  stepsEl.innerHTML =
+    '<pre class="step-code">' + span("t-sel", r.sel) + " {" + lines + "}</pre>" +
+    '<div class="step-foot"><button id="step-back">Back</button>' +
+    "<span>" + n + " / " + N + "</span><button id=\"step-next\">Step</button></div>";
+  stepsEl.hidden = false;
+}
+
+function stepBy(d) {
+  if (!steps) return;
+  steps.n = (steps.n + d + steps.N + 1) % (steps.N + 1);
+  applyStep();
+  renderSteps();
+}
+
+stepsEl.addEventListener("click", e => {
+  if (e.target.id === "step-back") stepBy(-1);
+  else stepBy(1);
+});
+
 // ---------- slides ----------
 function parseHash() {
   const [n, view] = location.hash.replace("#", "").split("/");
@@ -198,12 +289,12 @@ async function render() {
   prevBtn.disabled = level === 1;
   nextBtn.disabled = level === LEVELS.length;
   toggleBtn.textContent = solution ? "Back to code" : "Show solution";
-
-  const title = '<h1 class="title">Mystery Wireframe ' + level +
-                ' <span>of ' + LEVELS.length + "</span></h1>";
+  levelEl.innerHTML = "Level " + level + " <span>/ " + LEVELS.length + "</span>";
+  hideSteps();
 
   if (solution) {
-    stage.innerHTML = title + '<iframe src="' + folder + '/index.html"></iframe>';
+    stage.innerHTML = '<iframe src="' + folder + '/index.html"></iframe>';
+    setupSteps(stage.querySelector("iframe"), folder, my);
     return;
   }
 
@@ -213,7 +304,7 @@ async function render() {
       load(folder + "/style.css"),
     ]);
     if (my !== token) return;
-    stage.innerHTML = title + '<div class="editor">' +
+    stage.innerHTML = '<div class="editor">' +
       pane("index.html", toLines(highlightHTML(html))) +
       '<div class="divider" title="Drag to resize (double-click to reset)"></div>' +
       pane("style.css", toLines(highlightCSS(css))) + "</div>";
@@ -227,7 +318,7 @@ async function render() {
       if (code.scrollHeight - extra > code.clientHeight) code.scrollTop = bodyLine.offsetTop - 10;
     }
   } catch (e) {
-    stage.innerHTML = title +
+    stage.innerHTML =
       '<p class="err">Could not load the code. Run http-server in this folder and open the URL it prints.</p>';
   }
 }

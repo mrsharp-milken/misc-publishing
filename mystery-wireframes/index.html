@@ -10,11 +10,15 @@
     <main id="stage"></main>
 
     <nav id="bar">
+      <div id="bar-left">
+        <span id="level"></span>
+      </div>
       <button id="prev">&larr; Prev</button>
       <button id="toggle">Show solution</button>
       <button id="next">Next &rarr;</button>
+      <button id="theme" role="switch" aria-checked="false" aria-label="Light mode" title="Light / dark code"></button>
     </nav>
 
-    <button id="theme" role="switch" aria-checked="false" aria-label="Light mode" title="Light / dark code"></button>
+    <div id="steps" hidden title="Click to step through the CSS"></div>
   </body>
 </html>

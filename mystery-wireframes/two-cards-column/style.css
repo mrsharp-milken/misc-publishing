@@ -1,19 +1,24 @@
 .deck {
   border: 2px dotted red;
   display: flex;
-  justify-content: space-around;
+  flex-direction: column;
+  align-items: flex-end;
 }
 
 .card {
   border: 2px dotted blue;
   display: flex;
-  flex-direction: column;
   align-items: center;
+  gap: 20px;
 }
 
 img {
   height: 200px;
   width: 200px;
+}
+
+p {
+  width: 250px;
 }
 
 div {
