@@ -22,6 +22,18 @@ const stage = document.getElementById("stage");
 const prevBtn = document.getElementById("prev");
 const nextBtn = document.getElementById("next");
 const toggleBtn = document.getElementById("toggle");
+const themeBtn = document.getElementById("theme");
+
+// ---------- light / dark theme (remembered between visits) ----------
+function applyTheme(light) {
+  document.body.classList.toggle("light", light);
+  themeBtn.setAttribute("aria-checked", light);
+  try { localStorage.setItem("theme", light ? "light" : "dark"); } catch (e) {}
+}
+themeBtn.onclick = () => applyTheme(!document.body.classList.contains("light"));
+let savedTheme = null;
+try { savedTheme = localStorage.getItem("theme"); } catch (e) {}
+applyTheme(savedTheme === "light");
 
 // ---------- syntax highlighting (Monokai-ish) ----------
 function esc(s) {

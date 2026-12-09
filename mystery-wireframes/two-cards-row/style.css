@@ -1,9 +1,11 @@
 .container {
+  border: 2px dotted red;
   display: flex;
   justify-content: space-around;
 }
 
 .card {
+  border: 2px dotted blue;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -16,4 +18,9 @@ img {
 
 p {
   width: 250px;
+}
+
+div {
+  margin: 5px;
+  border: 2px dotted gray;
 }

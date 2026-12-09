@@ -3,6 +3,7 @@ body {
 }
 
 .container {
+  border: 2px dotted red;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -13,4 +14,9 @@ body {
 img {
   height: 250px;
   width: 250px;
+}
+
+div {
+  margin: 5px;
+  border: 2px dotted gray;
 }

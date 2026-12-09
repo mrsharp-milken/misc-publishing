@@ -1,4 +1,5 @@
 .row {
+  border: 2px dotted red;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -6,6 +7,7 @@
 }
 
 .text {
+  border: 2px dotted blue;
   display: flex;
   flex-direction: column;
   width: 300px;
@@ -14,4 +16,9 @@
 img {
   height: 200px;
   width: 200px;
+}
+
+div {
+  margin: 5px;
+  border: 2px dotted gray;
 }

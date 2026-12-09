@@ -3,6 +3,7 @@ h1 {
 }
 
 .row {
+  border: 2px dotted red;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -16,4 +17,9 @@ img {
 
 p {
   width: 300px;
+}
+
+div {
+  margin: 5px;
+  border: 2px dotted gray;
 }

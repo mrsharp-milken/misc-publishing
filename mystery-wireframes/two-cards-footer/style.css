@@ -3,11 +3,13 @@ h1, .footer {
 }
 
 .container {
+  border: 2px dotted red;
   display: flex;
   justify-content: space-around;
 }
 
 .card {
+  border: 2px dotted blue;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -20,4 +22,9 @@ img {
 
 .card p {
   width: 250px;
+}
+
+div {
+  margin: 5px;
+  border: 2px dotted gray;
 }
