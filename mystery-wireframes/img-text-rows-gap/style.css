@@ -1,8 +1,4 @@
-h1 {
-  text-align: center;
-}
-
-.row {
+.story {
   border: 2px dotted red;
   display: flex;
   justify-content: center;

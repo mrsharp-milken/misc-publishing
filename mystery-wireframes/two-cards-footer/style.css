@@ -1,8 +1,4 @@
-h1, .footer {
-  text-align: center;
-}
-
-.container {
+.deck {
   border: 2px dotted red;
   display: flex;
   justify-content: space-around;
@@ -18,10 +14,6 @@ h1, .footer {
 img {
   height: 200px;
   width: 200px;
-}
-
-.card p {
-  width: 250px;
 }
 
 div {

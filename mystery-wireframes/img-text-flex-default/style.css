@@ -1,4 +1,4 @@
-.container {
+.wrapper {
   border: 2px dotted red;
   display: flex;
 }
