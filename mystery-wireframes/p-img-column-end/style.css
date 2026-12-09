@@ -1,0 +1,16 @@
+.waffle {
+  border: 2px dotted red;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+img {
+  height: 250px;
+  width: 250px;
+}
+
+div {
+  margin: 5px;
+  border: 2px dotted gray;
+}
